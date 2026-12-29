@@ -81,7 +81,8 @@ public enum TimelineElementCategoryInt {
     WORKFLOW_DONE_UNREACHED(WorkflowDoneUnreachedDetailsInt.class),
     INFORMAL_NOTIFICATION_VIEWED(InformalNotificationViewedDetailsInt.class),
     PAYMENT_NOTICE_PAID(PaymentNoticePaidDetailsInt.class),
-    COVERPAGE_CREATION_REQUEST(CoverpageCreationRequestDetailsInt.class);
+    COVERPAGE_CREATION_REQUEST(CoverpageCreationRequestDetailsInt.class),
+    ANALOG_DELIVERY_ADDRESS(AnalogDeliveryAddressDetailsInt.class);
 
     private final Class<? extends TimelineElementDetailsInt> detailsJavaClass;
     private final int priority;
