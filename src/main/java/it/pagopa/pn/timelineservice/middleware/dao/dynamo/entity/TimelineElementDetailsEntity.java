@@ -118,4 +118,5 @@ public class TimelineElementDetailsEntity {
     @Getter(onMethod_ = {@DynamoDbAttribute("firstView")} ) private Boolean firstView;
     @Getter(onMethod_ = {@DynamoDbAttribute("receiverAddressSourceType")} ) private ReceiverAddressSourceTypeEntity receiverAddressSourceType;
     @Getter(onMethod_ = {@DynamoDbAttribute("hasOnSiteInvestigation")} ) private Boolean hasOnSiteInvestigation;
+    @Getter(onMethod_ = {@DynamoDbAttribute("errorDetails")} ) private String errorDetails;
 }

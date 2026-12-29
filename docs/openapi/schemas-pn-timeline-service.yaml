@@ -1852,6 +1852,11 @@ components:
               - ANPR
               - REGISTRO_IMPRESE
           maxLength: 128
+        errorDetails:
+          type: string
+          description: >
+              Dettaglio dell'errore riscontrato durante la consultazione del registro.
+          maxLength: 1024
 
     SendAnalogTimeoutCreationRequestDetails:
       x-discriminator-value: "SEND_ANALOG_TIMEOUT_CREATION_REQUEST"
