@@ -23,6 +23,7 @@ public class InformalTimelineStateMap extends AbstractStateMap {
                 // STATE UNCHANGE
                 .withTimelineGoToState(TimelineElementCategoryInt.VALIDATE_NORMALIZE_ADDRESSES_REQUEST, NotificationStatusInt.IN_VALIDATION, SINGLE_RECIPIENT)
                 .withTimelineGoToState(TimelineElementCategoryInt.NORMALIZED_ADDRESS, NotificationStatusInt.IN_VALIDATION, SINGLE_RECIPIENT)
+                .withTimelineGoToState(TimelineElementCategoryInt.NORMALIZE_ADDRESS_FAILURE, NotificationStatusInt.IN_VALIDATION, SINGLE_RECIPIENT)
                 .withTimelineGoToState(TimelineElementCategoryInt.PUBLIC_REGISTRY_VALIDATION_CALL, NotificationStatusInt.IN_VALIDATION, SINGLE_RECIPIENT)
                 .withTimelineGoToState(TimelineElementCategoryInt.PUBLIC_REGISTRY_VALIDATION_RESPONSE, NotificationStatusInt.IN_VALIDATION, SINGLE_RECIPIENT)
                 .withTimelineGoToState(TimelineElementCategoryInt.NOTIFICATION_COST_VALIDATION_REQUEST, NotificationStatusInt.IN_VALIDATION, SINGLE_RECIPIENT)
