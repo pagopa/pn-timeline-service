@@ -96,6 +96,7 @@ components:
         - COVERPAGE_CREATION_REQUEST
         - SEND_DIGITAL_MESSAGE_SKIP
         - PAYMENT_NOTICE_PAID
+        - ANALOG_DELIVERY_ADDRESS
     StatusInfo:
       type: object
       properties:
@@ -244,6 +245,7 @@ components:
         - "$ref": "#/components/schemas/InformalNotificationViewedDetails"
         - "$ref": "#/components/schemas/CoverpageCreationRequestDetails"
         - "$ref": "#/components/schemas/SendDigitalMessageSkipDetails"
+        - "$ref": "#/components/schemas/AnalogDeliveryAddressDetails"
       discriminator:
         propertyName: "categoryType"
 
@@ -2643,6 +2645,29 @@ components:
           type: string
           format: date-time
 
+    AnalogDeliveryAddressDetails:
+      x-discriminator-value: "ANALOG_DELIVERY_ADDRESS"
+      type: object
+      required:
+        - categoryType
+        - analogAddressSource
+        - physicalAddress
+      properties:
+        categoryType:
+          type: string
+        analogAddressSource:
+          $ref: '#/components/schemas/AnalogAddressSource'
+        physicalAddress:
+          $ref: "./schemas-addresses.yaml#/components/schemas/PhysicalAddress"
+        registry:
+          type: string
+          description: >
+            Se analogAddressSource = GENERAL, l'attributo è valorizzato e rappresenta il registro consultato per ottenere l'indirizzo.
+            Può assumere i seguenti valori:
+              - ANPR
+              - REGISTRO_IMPRESE
+          maxLength: 128
+
 
     RecipientType:
       type: string
@@ -2715,3 +2740,13 @@ components:
       example: 1220
       type: integer
       format: int32
+
+    AnalogAddressSource:
+      type: string
+      description: >
+        Fonte da cui proviene l'indirizzo analogico.
+        SPECIAL: fornito dall'ente mittente in fase di sottomissione notifica.
+        GENERAL: fornito da una banca dati nazionale.
+      enum:
+        - SPECIAL
+        - GENERAL
