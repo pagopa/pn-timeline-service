@@ -5,7 +5,6 @@ import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbAttri
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
 
 import java.time.Instant;
-import java.time.LocalDate;
 import java.util.List;
 
 @Builder( toBuilder = true )
@@ -118,4 +117,5 @@ public class TimelineElementDetailsEntity {
     @Getter(onMethod_ = {@DynamoDbAttribute("firstView")} ) private Boolean firstView;
     @Getter(onMethod_ = {@DynamoDbAttribute("receiverAddressSourceType")} ) private ReceiverAddressSourceTypeEntity receiverAddressSourceType;
     @Getter(onMethod_ = {@DynamoDbAttribute("hasOnSiteInvestigation")} ) private Boolean hasOnSiteInvestigation;
+    @Getter(onMethod_ = {@DynamoDbAttribute("analogAddressSource")} ) private AnalogAddressSourceEntity analogAddressSource;
 }

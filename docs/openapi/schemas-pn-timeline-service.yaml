@@ -298,6 +298,9 @@ components:
         properties:
           categoryType:
             type: string
+          analogAddressSource:
+            $ref: '#/components/schemas/AnalogAddressSource'
+
     ValidateF24RequestDetails:
       x-discriminator-value: "VALIDATE_F24_REQUEST"
       type: object
@@ -2715,3 +2718,13 @@ components:
       example: 1220
       type: integer
       format: int32
+
+    AnalogAddressSource:
+      type: string
+      description: >
+        Fonte da cui proviene l'indirizzo analogico.
+        SPECIAL: fornito dall'ente mittente in fase di sottomissione notifica.
+        GENERAL: fornito da una banca dati nazionale.
+      enum:
+        - SPECIAL
+        - GENERAL
