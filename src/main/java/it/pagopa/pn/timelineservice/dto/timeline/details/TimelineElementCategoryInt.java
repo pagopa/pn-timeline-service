@@ -82,7 +82,7 @@ public enum TimelineElementCategoryInt {
     INFORMAL_NOTIFICATION_VIEWED(InformalNotificationViewedDetailsInt.class),
     PAYMENT_NOTICE_PAID(PaymentNoticePaidDetailsInt.class),
     COVERPAGE_CREATION_REQUEST(CoverpageCreationRequestDetailsInt.class),
-    NORMALIZE_ADDRESS_FAILURE(NormalizedAddressFailureDetailsInt.class);
+    NORMALIZE_ADDRESS_FAILURE(NormalizeAddressFailureDetailsInt.class);
 
     private final Class<? extends TimelineElementDetailsInt> detailsJavaClass;
     private final int priority;

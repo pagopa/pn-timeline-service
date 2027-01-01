@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
-public class NormalizedAddressFailureDetailsInt extends PublicRegistryResponseDetailsInt implements RecipientRelatedTimelineElementDetails, PhysicalAddressRelatedTimelineElement {
+public class NormalizeAddressFailureDetailsInt extends PublicRegistryResponseDetailsInt implements RecipientRelatedTimelineElementDetails, PhysicalAddressRelatedTimelineElement {
     private int recIndex;
     private AnalogAddressSourceInt analogAddressSource;
     private PhysicalAddressInt physicalAddress;
