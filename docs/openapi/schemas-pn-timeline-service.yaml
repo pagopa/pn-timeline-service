@@ -96,6 +96,7 @@ components:
         - COVERPAGE_CREATION_REQUEST
         - SEND_DIGITAL_MESSAGE_SKIP
         - PAYMENT_NOTICE_PAID
+        - NORMALIZE_ADDRESS_FAILURE
     StatusInfo:
       type: object
       properties:
@@ -244,6 +245,7 @@ components:
         - "$ref": "#/components/schemas/InformalNotificationViewedDetails"
         - "$ref": "#/components/schemas/CoverpageCreationRequestDetails"
         - "$ref": "#/components/schemas/SendDigitalMessageSkipDetails"
+        - "$ref": "#/components/schemas/NormalizedAddressFailureDetails"
       discriminator:
         propertyName: "categoryType"
 
@@ -2643,6 +2645,26 @@ components:
           type: string
           format: date-time
 
+    NormalizedAddressFailureDetails:
+      x-discriminator-value: "NORMALIZE_ADDRESS_FAILURE"
+      type: object
+      required:
+        - categoryType
+        - recIndex
+        - analogAddressSource
+        - physicalAddress
+        - errorDetails
+      properties:
+        categoryType:
+          type: string
+        recIndex:
+          $ref: '#/components/schemas/RecIndex'
+        analogAddressSource:
+          $ref: '#/components/schemas/AnalogAddressSource'
+        physicalAddress:
+          $ref: "./schemas-addresses.yaml#/components/schemas/PhysicalAddress"
+        errorDetails:
+          type: string
 
     RecipientType:
       type: string
@@ -2715,3 +2737,13 @@ components:
       example: 1220
       type: integer
       format: int32
+
+    AnalogAddressSource:
+      type: string
+      description: >
+        Fonte da cui proviene l'indirizzo analogico.
+        SPECIAL: fornito dall'ente mittente in fase di sottomissione notifica.
+        GENERAL: fornito da una banca dati nazionale.
+      enum:
+        - SPECIAL
+        - GENERAL
