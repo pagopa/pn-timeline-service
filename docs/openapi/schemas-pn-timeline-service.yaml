@@ -2650,12 +2650,15 @@ components:
       type: object
       required:
         - categoryType
+        - recIndex
         - analogAddressSource
         - physicalAddress
         - errorDetails
       properties:
         categoryType:
           type: string
+        recIndex:
+          $ref: '#/components/schemas/RecIndex'
         analogAddressSource:
           $ref: '#/components/schemas/AnalogAddressSource'
         physicalAddress:
